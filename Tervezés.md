@@ -1,11 +1,12 @@
 # Bevezetés
 A feladat egy olyan online áruház készítése, amiben egyedi formátumú animált képeket lehet böngészni. A szoftvernek a CAFF (CrySyS Animated File Format) formátumot kell támogatnia. A teljes rendszernek két nagy egységből kell felépülnie, egy szerverből és egy kliensből. A két egység közti kommunikáció HTTPS protokollon keresztül, REST API-val fog megvalósulni. A szervert (backendet) **ASP.NET Core 3.1**-ben valósítjuk meg, mely képes használni a külön komponensként elkészítendő C++ CAFF parser-t. A kliens elkészítéséhez **Angular 12**-t (HTML, CSS, TypeScript) kívánunk használni, hiszen ezzel a technológiával ma már minden platform lefedhető. Készíthető belőle klasszikus webalkalmazás/weboldal, de asztali- vagy mobil alkalmazássá is csomagolható a PWA, Cordova, Electron, Ionic technológiák ismeretével.
 
-# Funkcionális követelmények
+# Követelmények
+## Funkcionális követelmények
 
 A legfőbb funkcionális követelmények a feladat leírásában megjelennek, azonban érdemes ezeket néhány helyen pontosítani és kiegészíteni az egyértelműség kedvéért. A teljes követelménylista az alábbi.
 
-## Szöveges leírás
+### Szöveges leírás
 
 * A rendszerben legyen három jogosultsági szint: felhasználó, bejelentkezett felhasználó és adminisztrátor
 
@@ -27,10 +28,10 @@ A legfőbb funkcionális követelmények a feladat leírásában megjelennek, az
 * Az adminisztrátoroknak tudniuk kell a bármelyik bejelentekzett felhasználó által feltöltött CAFF fájlt törölni
 * Az adminisztrátoroknak tudniuk kell a bármelyik bejelentekzett felhasználó megjegyzését törölni
 
-## UML Use Case Diagram
+### UML Use Case Diagram
 ![usecase](https://github.com/amadehegedus/cool/blob/main/doc/img/usecase.jpg)
 
-# Biztonsági követelmények és célok
+## Biztonsági követelmények és célok
 
 A funkcionális követelmények ismeretében nagy vonalakban fel tudjuk vázolni a rendszert
 és annak környezetét. Az Online áruházat nem azonosított felhasználók, azonosított (bejelentkezett) felhasználók és adminisztrátorok használják. A felőlük érkező kéréseket nem tudjuk kontrollálni, ezért a velük történő interakció bizalmi kérdéseket vet fel (ábrán szaggatott piros vonallal ábrázolva).
@@ -39,13 +40,13 @@ A funkcionális követelmények ismeretében nagy vonalakban fel tudjuk vázolni
 
 Az Online áruház biztonsági követelményei hat nagy kategóriába sorolhatók: CIA és AAA, melyekhez a követelmények az alábbiak.
 
-## Confidentiality (Bizalmasság)
+### Confidentiality (Bizalmasság)
 
 * A bejelentkezett felhasználók és adminisztrátorok csak saját személyes adataikat láthatják
 * A bejelentkezett felhasználók és adminisztrátorok a CAFF fájlok böngészése közben láthatják az adott fájlt feltöltő személy felhasználónevét (de más személyes adatát nem)
 * A bejelentkezett felhasználók és adminisztrátorok a CAFF fájlokhoz írt megjegyzések megtekintésekor láthatják a megjegyzés írójának felhasználónevét (de más személyes adatát nem)
 
-## Integrity (Integritás)
+### Integrity (Integritás)
 
 * A felhasználók csak regisztrálni és bejelentkezni tudnak (így bejelentkezett felhasználóvá válhatnak)
 * Csak a bejelentkezett felhasználók és adminisztrátorok képesek a CAFF fájlokat böngészni
@@ -61,13 +62,17 @@ Az Online áruház biztonsági követelményei hat nagy kategóriába sorolható
 * Az adminisztrátorok bármely CAFF fájlt törölhetik
 * A bejelentkezett felhasználók és adminisztrátorok csak saját személyes adataikatA módosíthatják
 
-## Availability (Elérhetőség)
+### Availability (Elérhetőség)
 
 * A felhasználók, bejelentkezett felhasználók és adminisztrátorok bármikor és bárhonnan elérhetik a jogosultsági szintjüknek megfelelő funkciókat (időtől és földrajzi helytől függetlenül)
 
-## Authentication (Autentikáció)
+### Authentication (Autentikáció)
 * Bármely személy (felhasználó) regisztrálhat saját fiókot magának
 * A regisztráció és bejelentkezés kivételével a rendszer minden funkciója csak bejelentkezés után érhető el
 
-## Authorization (Autorizáció)
-* A tetszőleges CAFF fájlok törlése,
+### Authorization (Autorizáció)
+* Csak az adminisztrátor jogosultsággal rendelkezők törölhetik azokat a CAFF fájlokat, melyeket nem ők töltöttek fel
+* Csak az adminisztrátor jogosultsággal rendelkezők törölhetnek vagy adhatnak hozzá cimkét azokhoz a CAFF fájlokat, melyeket nem ők töltöttek fel
+
+### Auditing (Auditálás)
+* A bejelentkezett felhasználók és az adminisztrátorok olyan tevékenységeit, melyek az adatbázis tartalmának megváltoztatásával járnak, naplózni kell.
