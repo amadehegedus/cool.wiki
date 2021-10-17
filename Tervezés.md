@@ -31,3 +31,43 @@ A legfőbb funkcionális követelmények a feladat leírásában megjelennek, az
 ![usecase](https://github.com/amadehegedus/cool/blob/main/doc/img/usecase.jpg)
 
 # Biztonsági követelmények és célok
+
+A funkcionális követelmények ismeretében nagy vonalakban fel tudjuk vázolni a rendszert
+és annak környezetét. Az Online áruházat nem azonosított felhasználók, azonosított (bejelentkezett) felhasználók és adminisztrátorok használják. A felőlük érkező kéréseket nem tudjuk kontrollálni, ezért a velük történő interakció bizalmi kérdéseket vet fel (ábrán szaggatott piros vonallal ábrázolva).
+
+![environment](https://github.com/amadehegedus/cool/blob/main/doc/img/environment_of_system.jpg)
+
+Az Online áruház biztonsági követelményei hat nagy kategóriába sorolhatók: CIA és AAA, melyekhez a követelmények az alábbiak.
+
+## Confidentiality (Bizalmasság)
+
+* A bejelentkezett felhasználók és adminisztrátorok csak saját személyes adataikat láthatják
+* A bejelentkezett felhasználók és adminisztrátorok a CAFF fájlok böngészése közben láthatják az adott fájlt feltöltő személy felhasználónevét (de más személyes adatát nem)
+* A bejelentkezett felhasználók és adminisztrátorok a CAFF fájlokhoz írt megjegyzések megtekintésekor láthatják a megjegyzés írójának felhasználónevét (de más személyes adatát nem)
+
+## Integrity (Integritás)
+
+* A felhasználók csak regisztrálni és bejelentkezni tudnak (így bejelentkezett felhasználóvá válhatnak)
+* Csak a bejelentkezett felhasználók és adminisztrátorok képesek a CAFF fájlokat böngészni
+* Csak a bejelentkezett felhasználók és adminisztrátorok képesek CAFF fájlokat letölteni
+* Csak a bejelentkezett felhasználók és adminisztrátorok képesek CAFF fájlokat feltölteni
+* A bejelentkezett felhasználók csak a saját maguk által feltöltött CAFF fájlokat cimkézhetik (hozzáadás és törlés)
+* Az adminisztrátorok bármely CAFF fájlt cimkézhetik (hozzáadás és törlés)
+* Csak a bejelentkezett felhasználók és adminisztrátorok képesek a CAFF fájlok közt keresni (cimkék alapján)
+* Csak a bejelentkezett felhasználók és adminisztrátorok képesek bármely CAFF fájlhoz megjegyzést írni
+* A bejelentkezett felhasználók csak a saját maguk által bármely CAFF fájlhoz írt megjegyzéseket törölhetik
+* Az adminisztrátorok képesek bármely CAFF fájlhoz írt, bármely megjegyzést törölni
+* A bejelentkezett felhasználók csak a saját maguk által feltöltött CAFF fájlt törölhetik
+* Az adminisztrátorok bármely CAFF fájlt törölhetik
+* A bejelentkezett felhasználók és adminisztrátorok csak saját személyes adataikatA módosíthatják
+
+## Availability (Elérhetőség)
+
+* A felhasználók, bejelentkezett felhasználók és adminisztrátorok bármikor és bárhonnan elérhetik a jogosultsági szintjüknek megfelelő funkciókat (időtől és földrajzi helytől függetlenül)
+
+## Authentication (Autentikáció)
+* Bármely személy (felhasználó) regisztrálhat saját fiókot magának
+* A regisztráció és bejelentkezés kivételével a rendszer minden funkciója csak bejelentkezés után érhető el
+
+## Authorization (Autorizáció)
+* A tetszőleges CAFF fájlok törlése,
