@@ -2,9 +2,10 @@
 A feladat egy olyan online áruház készítése, amiben egyedi formátumú animált képeket lehet böngészni. A szoftvernek a CAFF (CrySyS Animated File Format) formátumot kell támogatnia. A teljes rendszernek két nagy egységből kell felépülnie, egy szerverből és egy kliensből. A két egység közti kommunikáció HTTPS protokollon keresztül, REST API-val fog megvalósulni. A szervert (backendet) **ASP.NET Core 3.1**-ben valósítjuk meg, mely képes használni a külön komponensként elkészítendő C++ CAFF parser-t. A kliens elkészítéséhez **Angular 12**-t (HTML, CSS, TypeScript) kívánunk használni, hiszen ezzel a technológiával ma már minden platform lefedhető. Készíthető belőle klasszikus webalkalmazás/weboldal, de asztali- vagy mobil alkalmazássá is csomagolható a PWA, Cordova, Electron, Ionic technológiák ismeretével.
 
 # Funkcionális követelmények
-## Mondatszerű leírás
 
-A legfőbb funkcionális követelmények a feladat leírásában megjelennek, azonban érdemes ezeket néhány helyen pontosítani és kiegészíteni az egyértelműség kedvéért.
+A legfőbb funkcionális követelmények a feladat leírásában megjelennek, azonban érdemes ezeket néhány helyen pontosítani és kiegészíteni az egyértelműség kedvéért. A teljes követelménylista az alábbi.
+
+## Szöveges leírás
 
 * A rendszerben legyen három jogosultsági szint: felhasználó, bejelentkezett felhasználó és adminisztrátor
 
@@ -27,3 +28,6 @@ A legfőbb funkcionális követelmények a feladat leírásában megjelennek, az
 * Az adminisztrátoroknak tudniuk kell a bármelyik bejelentekzett felhasználó megjegyzését törölni
 
 ## UML Use Case Diagram
+![usecase](https://github.com/amadehegedus/cool/blob/main/doc/img/usecase.jpg)
+
+# Biztonsági követelmények és célok
