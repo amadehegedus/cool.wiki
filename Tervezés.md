@@ -60,7 +60,7 @@ Az Online áruház biztonsági követelményei hat nagy kategóriába sorolható
 * Az adminisztrátorok képesek bármely CAFF fájlhoz írt, bármely megjegyzést törölni
 * A bejelentkezett felhasználók csak a saját maguk által feltöltött CAFF fájlt törölhetik
 * Az adminisztrátorok bármely CAFF fájlt törölhetik
-* A bejelentkezett felhasználók és adminisztrátorok csak saját személyes adataikatA módosíthatják
+* A bejelentkezett felhasználók és adminisztrátorok csak saját személyes adataikat módosíthatják
 
 ### Availability (Elérhetőség)
 
@@ -89,6 +89,38 @@ A logikai assetek jobb átlátásához az alábbi ábrán látható a rendszer a
 ![Data flow diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/dataflow_diagram_threat.png)
 
 Egy felhasználó, aki még nincs bejelentkezve, csak regisztráció és bejelentkezés műveleteket tud végrehajtani, ehhez szükség van egy autentikációs komponensre. Ehhez adatbázisban tároljuk a felhasználók adatait, ami egy logikai assetet jelent.
+
+## Támadó modell kidolgozása
+A támadó modellt a STRIDE elemeit egyesével vizsgálva dolgoztuk ki. Abuse case-eken keresztül az egyes elemek:
+#### Megszemélyesítés (Spoofing)
+* Egy bejelentkezett felhasználó egy másik felhasználó fájlját akarja módosítani, törölni, stb.
+* Egy bejelentkezett felhasználó egy másik felhasználó fájljához akar címkét hozzáadni.
+* Bejelentkezési token birtokában egy harmadik fél bejelentkezési folyamat nélkül éri el egy felhasználó fájljait
+Természetesen megszemélyesítéshez több abuse case is létezik, de az integritás feltételekből ezek kiolvashatóak.
+#### Hamisítás (Tampering)
+* A támadó hamis adatokat küldhet a szervernek, ami bekerül az adatbázisba
+* A támadó megváltoztatja a saját, vagy más felhasználó bejelentkezési tokenjét, ezzel módosítva az adatok elérhetőségét
+#### Tevékenységek letagadása (Repudiation)
+* Sikeres megszemélyesítést követően nincs bizonyíték arra, hogy megszemélyesítettek egy felhasználót
+* Adminisztrátorok műveletei nincsenek követve
+#### Információ szivárgás(Information disclosure)
+* Egy felhasználó hozzájut egy másik felhasználó személyes adataihoz hibás API implementáció esetén, például egy fájl lekérésekor a kelleténél több adatot visszaküld a szerver
+#### Szolgáltatás-megtagadás(Denial of service)
+* A támadó rövid időn belül sok felhasználóval próbál belépni kliensoldalon
+* A támadó sok szerver kéréssel túlterheli a rendszert.
+#### Jogosultsági szint emelése (Elevation of privilege)
+* A támadó megváltoztatja a saját, vagy más szerepét az adatbázisban, például SQL injection-nel
+
+## Biztonsági követelmények
+A felhasználók bejelentkezéséhez autentikációt kell megvalósítanunk, melyhez a jelszót hashelve és sózva tároljuk. 
+Szerep alapú autorizáció szükséges a megszemélyesítési abuse case-ek kivédéséhez, két szerepünk lesz: bejelentkezett felhasználó és adminisztrátor, olyan felhasználóhoz, aki még nem jelentkezett be, nem kell szerepet rendelnünk, ez a default, szerep nélküli működés lesz.
+Adminisztrátorok mindenhez hozzáférnek, így hozzájuk nem kell külön vizsgálni autorizációs feltételeket.
+
+## Biztonsági mechanizmusok
+Authentikációhoz a jelszó már hashalve érkezik, a salt mellé lesz tárolva az adatbázisba. Sikeres bejelentkezés után egy jwt bearer tokent kap a felhasználó, mellyel autentikált módon tudja használni az alkalmazást.
+Authorizációhoz az ASP.Net beépített szerep alapú autorizációját használjuk.
+SQL injection kivédését az Entity Framework elvégzi nekünk.
+Letagadás elkerülése ellen minden felhasználói és adminisztrátori folyamatot naplózunk.
 
 # Architektúra tervek
 ![Komponens diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/component.png)
