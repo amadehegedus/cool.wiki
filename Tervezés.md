@@ -76,3 +76,6 @@ Az Online áruház biztonsági követelményei hat nagy kategóriába sorolható
 
 ### Auditing (Auditálás)
 * A bejelentkezett felhasználók és az adminisztrátorok olyan tevékenységeit, melyek az adatbázis tartalmának megváltoztatásával járnak, naplózni kell.
+
+# Architektúra tervek
+![Komponens diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/component.drawio.png)
