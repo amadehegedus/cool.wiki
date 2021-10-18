@@ -105,9 +105,9 @@ Természetesen megszemélyesítéshez több abuse case is létezik, de az integr
 #### Tevékenységek letagadása (Repudiation)
 * Sikeres megszemélyesítést követően nincs bizonyíték arra, hogy megszemélyesítettek egy felhasználót
 * Adminisztrátorok műveletei nincsenek követve
-#### Információ szivárgás(Information disclosure)
+#### Információ szivárgás (Information disclosure)
 * Egy felhasználó hozzájut egy másik felhasználó személyes adataihoz hibás API implementáció esetén, például egy fájl lekérésekor a kelleténél több adatot visszaküld a szerver
-#### Szolgáltatás-megtagadás(Denial of service)
+#### Szolgáltatás-megtagadás (Denial of service)
 * A támadó rövid időn belül sok felhasználóval próbál belépni kliensoldalon
 * A támadó sok szerver kéréssel túlterheli a rendszert.
 #### Jogosultsági szint emelése (Elevation of privilege)
