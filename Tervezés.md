@@ -129,7 +129,8 @@ A token lehallgatása és későbbi hosszútávú használata ellen, és ezzel a
 
 # Tesztelési tervek
 ## Funkcionális tesztelés
-Funkcionális teszteléshez unit teszteket fogunk írni, melyekkel a kívánt működést ellenőrizzük. 
+Funkcionális teszteléshez unit teszteket fogunk írni, melyekkel a kívánt működést ellenőrizzük. \
+Ezekkel fogjuk ellenőrizni, hogy a rendszer tervezésekor készített szekvenciadiagramoknak meglelő-e a működés.
 
 ## Biztonsági tesztelés
 Coding standardként kliensoldalon TSLint aktuális verzióját használjuk, szerveroldalon pedig a C# Microsoft által kifejlesztett szabványát használjuk.\
