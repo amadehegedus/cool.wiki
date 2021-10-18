@@ -96,7 +96,8 @@ A támadó modellt a STRIDE elemeit egyesével vizsgálva dolgoztuk ki. Abuse ca
 #### Megszemélyesítés (Spoofing)
 * Egy bejelentkezett felhasználó egy másik felhasználó fájlját akarja módosítani, törölni, stb.
 * Egy bejelentkezett felhasználó egy másik felhasználó fájljához akar címkét hozzáadni
-* Bejelentkezési token birtokában egy harmadik fél bejelentkezési folyamat nélkül éri el egy felhasználó fájljait \
+* Bejelentkezési token birtokában egy harmadik fél bejelentkezési folyamat nélkül éri el egy felhasználó fájljait
+<!-- end list -->
 Természetesen megszemélyesítéshez több abuse case is létezik, de az integritás feltételekből ezek kiolvashatóak.
 #### Hamisítás (Tampering)
 * A támadó hamis adatokat küldhet a szervernek, ami bekerül az adatbázisba
