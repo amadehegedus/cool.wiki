@@ -79,5 +79,16 @@ Az Online áruház biztonsági követelményei hat nagy kategóriába sorolható
 
 # Threat assessment
 
+## Assetek meghatározása
+Fizikai assetekként, ha távoli kommunikációról lenne szó, szükség lenne szervert futtató számítógép(ek)re, adatbázis szerverre, kliens oldali szoftvert futtató gépre, viszont mivel nálunk egy gépről fog futni minden, a helyzet jelentősen egyszerűsödik, és az egyetlen fizikai asset az alkalmazást futtató számítógép lesz.
+
+A use-case-ek alapján háromféle emberi assetet különböztetünk meg, olyan felhasználót, aki még nem jelentkezett be, bejelentkezett felhasználót és adminisztrátort.
+
+A logikai assetek jobb átlátásához az alábbi ábrán látható a rendszer adatfolyam ábrája:
+
+TODO: ide az adatfolyam ábra
+
+Egy felhasználó, aki még nincs bejelentkezve, csak regisztráció és bejelentkezés műveleteket tud végrehajtani, ehhez szükség van egy autentikációs komponensre. Ehhez adatbázisban tároljuk a felhasználók adatait, ami egy logikai assetet jelent.
+
 # Architektúra tervek
 ![Komponens diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/component.png)
