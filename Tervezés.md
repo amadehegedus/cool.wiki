@@ -117,10 +117,12 @@ Szerep alapú autorizáció szükséges a megszemélyesítési abuse case-ek kiv
 Adminisztrátorok mindenhez hozzáférnek, így hozzájuk nem kell külön vizsgálni autorizációs feltételeket.
 
 ## Biztonsági mechanizmusok
-Authentikációhoz a jelszó már hashalve érkezik, a salt mellé lesz tárolva az adatbázisba. Sikeres bejelentkezés után egy jwt bearer tokent kap a felhasználó, mellyel autentikált módon tudja használni az alkalmazást.
-Authorizációhoz az ASP.Net beépített szerep alapú autorizációját használjuk.
+Autentikációhoz a jelszó már hashalve érkezik, a salt mellé lesz tárolva az adatbázisba. Sikeres bejelentkezés után egy jwt bearer tokent kap a felhasználó, mellyel autentikált módon tudja használni az alkalmazást.
+Autorizációhoz az ASP.Net beépített szerep alapú autorizációját használjuk.
 SQL injection kivédését az Entity Framework elvégzi nekünk.
 Letagadás elkerülése ellen minden felhasználói és adminisztrátori folyamatot naplózunk.
+Az API megírásakor szerepektől függően csak a szükséges adatokat adjuk ki.
+A token lehallgatása és későbbi hosszútávú használata ellen, és ezzel a kártékony hatás csökkentése érdekében limitáljuk a tokenek élettartamát.
 
 # Architektúra tervek
 ![Komponens diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/component.png)
