@@ -1,1 +1,0 @@
-![Komponens diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/component.drawio.png)
