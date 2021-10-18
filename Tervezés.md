@@ -86,7 +86,7 @@ A use-case-ek alapján háromféle emberi assetet különböztetünk meg, olyan 
 
 A logikai assetek jobb átlátásához az alábbi ábrán látható a rendszer adatfolyam ábrája:
 
-TODO: ide az adatfolyam ábra
+![Data flow diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/dataflow_diagram_threat.png)
 
 Egy felhasználó, aki még nincs bejelentkezve, csak regisztráció és bejelentkezés műveleteket tud végrehajtani, ehhez szükség van egy autentikációs komponensre. Ehhez adatbázisban tároljuk a felhasználók adatait, ami egy logikai assetet jelent.
 
