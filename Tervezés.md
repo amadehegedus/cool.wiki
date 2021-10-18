@@ -112,16 +112,16 @@ Természetesen megszemélyesítéshez több abuse case is létezik, de az integr
 * A támadó megváltoztatja a saját, vagy más szerepét az adatbázisban, például SQL injection-nel
 
 ## Biztonsági követelmények
-A felhasználók bejelentkezéséhez autentikációt kell megvalósítanunk, melyhez a jelszót hashelve és sózva tároljuk. 
-Szerep alapú autorizáció szükséges a megszemélyesítési abuse case-ek kivédéséhez, két szerepünk lesz: bejelentkezett felhasználó és adminisztrátor, olyan felhasználóhoz, aki még nem jelentkezett be, nem kell szerepet rendelnünk, ez a default, szerep nélküli működés lesz.
+A felhasználók bejelentkezéséhez autentikációt kell megvalósítanunk, melyhez a jelszót hashelve és sózva tároljuk.\
+Szerep alapú autorizáció szükséges a megszemélyesítési abuse case-ek kivédéséhez, két szerepünk lesz: bejelentkezett felhasználó és adminisztrátor, olyan felhasználóhoz, aki még nem jelentkezett be, nem kell szerepet rendelnünk, ez a default, szerep nélküli működés lesz.\
 Adminisztrátorok mindenhez hozzáférnek, így hozzájuk nem kell külön vizsgálni autorizációs feltételeket.
 
 ## Biztonsági mechanizmusok
-Autentikációhoz a jelszó már hashalve érkezik, a salt mellé lesz tárolva az adatbázisba. Sikeres bejelentkezés után egy jwt bearer tokent kap a felhasználó, mellyel autentikált módon tudja használni az alkalmazást.
-Autorizációhoz az ASP.Net beépített szerep alapú autorizációját használjuk.
-SQL injection kivédését az Entity Framework elvégzi nekünk.
-Letagadás elkerülése ellen minden felhasználói és adminisztrátori folyamatot naplózunk.
-Az API megírásakor szerepektől függően csak a szükséges adatokat adjuk ki.
+Autentikációhoz a jelszó már hashalve érkezik, a salt mellé lesz tárolva az adatbázisba. Sikeres bejelentkezés után egy jwt bearer tokent kap a felhasználó, mellyel autentikált módon tudja használni az alkalmazást.\
+Autorizációhoz az ASP.Net beépített szerep alapú autorizációját használjuk.\
+SQL injection kivédését az Entity Framework elvégzi nekünk.\
+Letagadás elkerülése ellen minden felhasználói és adminisztrátori folyamatot naplózunk.\
+Az API megírásakor szerepektől függően csak a szükséges adatokat adjuk ki.\
 A token lehallgatása és későbbi hosszútávú használata ellen, és ezzel a kártékony hatás csökkentése érdekében limitáljuk a tokenek élettartamát.
 
 # Architektúra tervek
