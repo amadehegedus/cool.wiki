@@ -126,3 +126,12 @@ A token lehallgatása és későbbi hosszútávú használata ellen, és ezzel a
 
 # Architektúra tervek
 ![Komponens diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/component.png)
+
+# Tesztelési tervek
+## Funkcionális tesztelés
+Funkcionális teszteléshez unit teszteket fogunk írni, melyekkel a kívánt működést ellenőrizzük. 
+
+## Biztonsági tesztelés
+Coding standardként kliensoldalon TSLint aktuális verzióját használjuk, szerveroldalon pedig a C# Microsoft által kifejlesztett szabványát használjuk.\
+A coding standard betartására SonarQube-ot használunk.\
+A natív CAFF Parser teszteléséhez is unit teszteket fogunk írni, szerver oldalon.
