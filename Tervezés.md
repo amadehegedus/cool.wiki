@@ -89,7 +89,7 @@ A logikai assetek jobb átlátásához az alábbi ábrán látható a rendszer a
 ![Data flow diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/dataflow_diagram_threat.png)
 
 Egy felhasználó, aki még nincs bejelentkezve, csak regisztráció és bejelentkezés műveleteket tud végrehajtani, ehhez szükség van egy autentikációs komponensre. Ehhez adatbázisban tároljuk a felhasználók adatait, ami egy logikai assetet jelent.\
-Miután bejelentkezett, funkcionális követelmény a fájlokon műveletek végzése, viszont a felhasználó csak meghatározott fájlokon dolgozhat, illetve szerep alapú autorizációval az adminisztrátor láthat mindent, tehát szükség lesz egy hozzáférést ellenőrző komponensre is. Feltöltéskor a fájlokat adatbázisban tároljuk el, címkéket adhatunk hozzájuk, melyek tárolódnak velük. A felhasználó írhat megjegyzéseket is, melyeket hasonlóan, logikai assetként, adatbázisban tárolunk.\
+Miután bejelentkezett, funkcionális követelmény a fájlokon műveletek végzése, viszont a felhasználó csak meghatározott fájlokon dolgozhat, illetve szerep alapú autorizációval az adminisztrátor láthat mindent, tehát szükség lesz egy hozzáférést ellenőrző komponensre is. Feltöltéskor a fájlokat adatbázisban tároljuk el, címkéket adhatunk hozzájuk, melyek tárolódnak velük. A felhasználó írhat megjegyzéseket is, melyeket hasonlóan, logikai assetként, adatbázisban tárolunk.
 
 ## Támadó modell kidolgozása
 A támadó modellt a STRIDE elemeit egyesével vizsgálva dolgoztuk ki. Abuse case-eken keresztül az egyes elemek:
