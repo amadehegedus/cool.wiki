@@ -140,6 +140,9 @@ A rendszer több komponensből épül fel és összesen 11 interfészt nyújt a 
 * **Címke törlése CAFF-ról:** A bejelentkezett felhasználók és az adminisztrátorok ezen az interfészen keresztül tudják egy CAFF fájl címkéjét ritkítani.
 * **Megjegyzés hozzáadása:** Ezen az interfészen keresztül tudnak a bejelentkezett felhasználók és az adminisztrátorok megjegyzést hozzáadni egy CAFF fájlhoz.
 * **Megjegyzés törlése**: Ezen az interfészen keresztül tudnak a bejelentkezett felhasználók és az adminisztrátorok egy CAFF fájlhoz tartozó megjegyzést törölni. 
+
+A felhasználói adatokat a felhasználói adatbázisban tároljuk, ezeknek az  adatoknak a kezelését a különálló Felhasználói adatkezelő komponens végzi. Ehhez hasonló módon a CAFF fájlokat és a megjegyzéseket is a saját adatbázisukban tároljuk és a CAFF fájlkezelő, illetve a Megjegyzés adatkezelő komponensek végzik ezek kezelését. A CAFF fájlokkal kapcsolatos műveleteknél a CAFF fájlkezelőnek szüksége van a felhasználó azonosítójára, így interfészt hozunk létre ennek átadására. Szintén szükségesek lehetnek számára a CAFF fájlokra vonatkozó megjegyzések, ezeket is egy interfészen keresztül kérdezheti le a Megjegyzés adatkezelőtől. A komponensek egyes tevékenységeket tilthatnak vagy engedélyezhetnek a szerepkörtől függően, így azt egy erre dedikált interfészen kérdezhetik le a Felhasználói adatkezelőtől. A megjegyzésekkel kapcsolatos műveletekhez szükséges lehet egy CAFF fájl azonosítója vagy annak tulajdonosa, ezeket egy-egy interfészen keresztül kérdezheti le a Megjegyzéskezelő komponens. Mindhárom adatkezelő komponens naplózza az elvégzett tevékenységeket, a bejegyzések pedig a Napló adatbázisban tárolódnak el.
+
 ## Regisztráció
 ![Regisztráció szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/register_seq.drawio.png)
 
