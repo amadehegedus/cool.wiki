@@ -127,7 +127,40 @@ Az API megírásakor szerepektől függően csak a szükséges adatokat adjuk ki
 A token lehallgatása és későbbi hosszútávú használata ellen, és ezzel a kártékony hatás csökkentése érdekében limitáljuk a tokenek élettartamát.
 
 # Architektúra tervek
-![Komponens diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/component.png)
+![Komponens diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/component.drawio.png)
+
+## Regisztráció
+![Regisztráció szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/register_seq.drawio.png)
+
+## Bejelentkezés
+![Bejelentkezés szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/login_seq.drawio.png)
+
+## CAFF Böngészés
+![Böngészés szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/get_seq.drawio.png)
+
+## CAFF Keresés címke alapján
+![Keresés címke alapján szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/search_seq.drawio.png)
+
+## CAFF feltöltés
+![Feltöltés szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/upload_seq.drawio.png)
+
+## CAFF letöltés
+![Letöltés szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/download_seq.drawio.png)
+
+## CAFF törlés
+![Törlés szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/delete_seq.drawio.png)
+
+## Címke hozzáadása CAFF-hoz
+![Címke hozzáadás szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/add_tag_seq.drawio.png)
+
+## Címke törlése CAFF-ról
+![Címke törlése szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/delete_tag_seq.drawio.png)
+
+## Megjegyzés hozzáadása
+![Megjegyzés hozzáadása szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/add_comment_seq.drawio.png)
+
+## Megjegyzés törlése
+![Megjegyzés törlése szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/delete_comment_seq.drawio.png)
 
 # Tesztelési tervek
 ## Funkcionális tesztelés
