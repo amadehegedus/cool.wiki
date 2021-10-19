@@ -128,7 +128,18 @@ A token lehallgatása és későbbi hosszútávú használata ellen, és ezzel a
 
 # Architektúra tervek
 ![Komponens diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/component.drawio.png)
-
+A rendszer több komponensből épül fel és összesen 11 interfészt nyújt a felhasználók számára:
+* **Regisztráció:** Ezen az interfészen keresztül tudnak a felhasználók új felhasználói fiókot regisztrálni.
+* **Bejelentkezés:** A felhasználók ezen az interfészen keresztül tudnak a létrehozott fiókba belépni.
+* **CAFF böngészés:** A bejelentkezett felhasználók és az adminisztrátorok ezen az interfészen keresztül tudják a CAFF fájlokat böngészni.
+* **CAFF keresés címke alapján:** A bejelentkezett felhasználók és az adminisztrátorok ezen az interfészen keresztül tudnak CAFF fájlt keresni címke alapján.
+* **CAFF feltöltés:** Ezen az interfészen keresztül tudnak CAFF fájlokat feltölteni a bejelentkezett felhasználók és az adminisztrátorok.
+* **CAFF letöltés:** A bejelentkezett felhasználók és az adminisztrátorok ezen az interfészen keresztül képesek CAFF fájlt letölteni.
+* **CAFF törlés:** A bejelentkezett felhasználók és az adminisztrátorok ezen az interfészen keresztül képesek CAFF fájlt törölni.
+* **Címke hozzáadása CAFF-hoz:** A bejelentkezett felhasználók és az adminisztrátorok ezen az interfészen keresztül tudják egy CAFF fájl címkéjét bővíteni.
+* **Címke törlése CAFF-ról:** A bejelentkezett felhasználók és az adminisztrátorok ezen az interfészen keresztül tudják egy CAFF fájl címkéjét ritkítani.
+* **Megjegyzés hozzáadása:** Ezen az interfészen keresztül tudnak a bejelentkezett felhasználók és az adminisztrátorok megjegyzést hozzáadni egy CAFF fájlhoz.
+* **Megjegyzés törlése**: Ezen az interfészen keresztül tudnak a bejelentkezett felhasználók és az adminisztrátorok egy CAFF fájlhoz tartozó megjegyzést törölni. 
 ## Regisztráció
 ![Regisztráció szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/register_seq.drawio.png)
 
