@@ -135,10 +135,10 @@ A token lehallgatása és későbbi hosszútávú használata ellen, és ezzel a
 ## Bejelentkezés
 ![Bejelentkezés szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/login_seq.drawio.png)
 
-## CAFF Böngészés
+## CAFF böngészés
 ![Böngészés szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/get_seq.drawio.png)
 
-## CAFF Keresés címke alapján
+## CAFF keresés címke alapján
 ![Keresés címke alapján szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/search_seq.drawio.png)
 
 ## CAFF feltöltés
