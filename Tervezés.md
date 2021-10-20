@@ -181,12 +181,11 @@ A rendszer szempontjából kritikus fontosságú erőforrások az adatbázisok. 
 ## Megjegyzés törlése
 ![Megjegyzés törlése szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/delete_comment_seq.drawio.png)
 
-# Tesztelési tervek
-## Funkcionális tesztelés
-Funkcionális teszteléshez unit teszteket fogunk írni, melyekkel a kívánt működést ellenőrizzük. \
-Ezekkel fogjuk ellenőrizni, hogy a rendszer tervezésekor készített szekvenciadiagramoknak meglelő-e a működés.
+# Tesztelési terv
+A szerveroldalt két jól elkülönülő egységre bonthatjuk tesztelési szempontból. Az ASP.NET-es projekthez unit teszteket fogunk írni, melyekkel a működés helyességét ellenőrizzük. Ezekkel kívánjuk bizonyítani, hogy a rendszer tervezésekor készített UML Use Case- és szekvenciadiagramokon leírtaknak megfelelően működik. Emellett statikus analízist is fogunk végezni a forráskódon a SonarQube segítségével. Ez az eszköz képes egyszerű bugok és biztonsági problémák feltárására, valamint a kód minőségének ellenőrzésére./
+A natív parser memóriakezelés szempontjából igen kritikus része a rendszernek, ezért annak tesztelésére Valgrindot fogunk használni, ami egy dinamikus analízis eszköz. Ez képes detektálni a memóriakezeléssel és szálkezeléssel kapcsolatos hibákat egyaránt.
 
-## Biztonsági tesztelés
+
 Coding standardként kliensoldalon TSLint aktuális verzióját használjuk, szerveroldalon pedig a C# Microsoft által kifejlesztett szabványát használjuk.\
-A coding standard betartására SonarQube-ot használunk.\
+A coding standard betartására SonarQube-ot használunk./
 A natív CAFF Parser teszteléséhez is unit teszteket fogunk írni, szerver oldalon.
