@@ -185,7 +185,7 @@ A rendszer szempontjából kritikus fontosságú erőforrások az adatbázisok. 
 
 A szerveroldalt két jól elkülönülő egységre bonthatjuk tesztelési szempontból. Az egyik egység az ASP.NET Core-os WebAPI, a másik pedig a C++ CAFF parser.
 
-Az ASP.NET-es projekthez unit teszteket fogunk írni, melyekkel a működés helyességét ellenőrizzük. Ezekkel kívánjuk bizonyítani, hogy a rendszer az UML Use Case- és szekvenciadiagramokon leírtaknak megfelelően működik. Emellett statikus analízist is fogunk végezni a forráskódon a SonarQube segítségével. Ez az eszköz képes egyszerű bug-ok és biztonsági problémák feltárására, valamint a kód minőségének meghatározására is.
+Az ASP.NET-es projekthez unit teszteket fogunk írni, melyekkel a működés helyességét ellenőrizzük. Ezekkel kívánjuk bizonyítani, hogy a rendszer az UML Use Case- és szekvenciadiagramokon leírtaknak megfelelően működik. Emellett statikus analízist is fogunk végezni a forráskódon a SonarQube segítségével. Ez az eszköz képes egyszerű bug-ok és biztonsági problémák feltárására, valamint a kód minőségének elemzésére is.
 
 A natív parser memóriakezelés szempontjából igen kritikus része a rendszernek, ezért annak tesztelésére Valgrindot fogunk használni, ami egy dinamikus analízis eszköz. Ez képes detektálni a memóriakezeléssel és szálkezeléssel kapcsolatos hibákat egyaránt. A parser különféle véletlenszerű bemenetekre adott válaszát AFL-el (American fuzzy lop) fogjuk ellenőrizni, mely nagy számú random karaktersorozatok generálásával képes hibákat felfedni. Emellett pedig használni fogjuk itt is a SonarQube-ot.
 
