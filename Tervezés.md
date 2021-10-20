@@ -183,7 +183,7 @@ A rendszer szempontjából kritikus fontosságú erőforrások az adatbázisok. 
 
 # Tesztelési terv
 
-A szerveroldalt két jól elkülönülő egységre bonthatjuk tesztelési szempontból. Az egyik egység az ASP.NET WebAPI soultion, a másik pedig a C++ CAFF parser.
+A szerveroldalt két jól elkülönülő egységre bonthatjuk tesztelési szempontból. Az egyik egység az ASP.NET Core-os WebAPI, a másik pedig a C++ CAFF parser.
 
 Az ASP.NET-es projekthez unit teszteket fogunk írni, melyekkel a működés helyességét ellenőrizzük. Ezekkel kívánjuk bizonyítani, hogy a rendszer az UML Use Case- és szekvenciadiagramokon leírtaknak megfelelően működik. Emellett statikus analízist is fogunk végezni a forráskódon a SonarQube segítségével. Ez az eszköz képes egyszerű bug-ok és biztonsági problémák feltárására, valamint a kód minőségének meghatározására is.
 
