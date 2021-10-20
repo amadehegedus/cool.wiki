@@ -182,10 +182,11 @@ A rendszer szempontjából kritikus fontosságú erőforrások az adatbázisok. 
 ![Megjegyzés törlése szekvencia diagram](https://github.com/amadehegedus/cool/blob/main/doc/img/delete_comment_seq.drawio.png)
 
 # Tesztelési terv
-A szerveroldalt két jól elkülönülő egységre bonthatjuk tesztelési szempontból. Az ASP.NET-es projekthez unit teszteket fogunk írni, melyekkel a működés helyességét ellenőrizzük. Ezekkel kívánjuk bizonyítani, hogy a rendszer tervezésekor készített UML Use Case- és szekvenciadiagramokon leírtaknak megfelelően működik. Emellett statikus analízist is fogunk végezni a forráskódon a SonarQube segítségével. Ez az eszköz képes egyszerű bugok és biztonsági problémák feltárására, valamint a kód minőségének ellenőrzésére./
-A natív parser memóriakezelés szempontjából igen kritikus része a rendszernek, ezért annak tesztelésére Valgrindot fogunk használni, ami egy dinamikus analízis eszköz. Ez képes detektálni a memóriakezeléssel és szálkezeléssel kapcsolatos hibákat egyaránt.
 
+A szerveroldalt két jól elkülönülő egységre bonthatjuk tesztelési szempontból. Az egyik egység az ASP.NET WebAPI soultion, a másik pedig a C++ CAFF parser.
 
-Coding standardként kliensoldalon TSLint aktuális verzióját használjuk, szerveroldalon pedig a C# Microsoft által kifejlesztett szabványát használjuk.\
-A coding standard betartására SonarQube-ot használunk./
-A natív CAFF Parser teszteléséhez is unit teszteket fogunk írni, szerver oldalon.
+Az ASP.NET-es projekthez unit teszteket fogunk írni, melyekkel a működés helyességét ellenőrizzük. Ezekkel kívánjuk bizonyítani, hogy a rendszer az UML Use Case- és szekvenciadiagramokon leírtaknak megfelelően működik. Emellett statikus analízist is fogunk végezni a forráskódon a SonarQube segítségével. Ez az eszköz képes egyszerű bug-ok és biztonsági problémák feltárására, valamint a kód minőségének meghatározására is.
+
+A natív parser memóriakezelés szempontjából igen kritikus része a rendszernek, ezért annak tesztelésére Valgrindot fogunk használni, ami egy dinamikus analízis eszköz. Ez képes detektálni a memóriakezeléssel és szálkezeléssel kapcsolatos hibákat egyaránt. A parser különféle véletlenszerű bemenetekre adott válaszát AFL-el (American fuzzy lop) fogjuk ellenőrizni, mely nagy számú random karaktersorozatok generálásával képes hibákat felfedni. Emellett pedig használni fogjuk itt is a SonarQube-ot.
+
+Kliensoldalon a statikus analízisre, a kódminőség ellenőrzésére, valamint az esetleges bug-ok és biztonsági problémák feltárására szintén SonarQube-ot fogunk használni, hiszen ez az eszköz a TypeScript nyelvet is támogatja. Emellett az npm-audit és a snyk eszközök eredményét is megvizsgáljuk, hiszen ezek kifejezetten sebezhetőségekre figyelmeztetnek. A saját forráskódunk mellett a dependenciák sebezhetőségeit, biztonsági problémáit is felderíthetjük.
