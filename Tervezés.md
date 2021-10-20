@@ -93,24 +93,24 @@ Miután bejelentkezett, funkcionális követelmény a fájlokon műveletek végz
 
 ## Támadó modell kidolgozása
 A támadó modellt a STRIDE elemeit egyesével vizsgálva dolgoztuk ki. Abuse case-eken keresztül az egyes elemek:
-#### Megszemélyesítés (Spoofing)
+#### Spoofing (Megszemélyesítés )
 * Egy bejelentkezett felhasználó egy másik felhasználó fájlját akarja módosítani, törölni, stb.
 * Egy bejelentkezett felhasználó egy másik felhasználó fájljához akar címkét hozzáadni
 * Bejelentkezési token birtokában egy harmadik fél bejelentkezési folyamat nélkül éri el egy felhasználó fájljait
 <!-- end list -->
 Természetesen megszemélyesítéshez több abuse case is létezik, de az integritás feltételekből ezek kiolvashatóak.
-#### Hamisítás (Tampering)
+#### Tampering (Hamisítás)
 * A támadó hamis adatokat küldhet a szervernek, ami bekerül az adatbázisba
 * A támadó megváltoztatja a saját, vagy más felhasználó bejelentkezési tokenjét, ezzel módosítva az adatok elérhetőségét
-#### Tevékenységek letagadása (Repudiation)
+#### Repudiation (Tevékenységek letagadása)
 * Sikeres megszemélyesítést követően nincs bizonyíték arra, hogy megszemélyesítettek egy felhasználót
 * Adminisztrátorok műveletei nincsenek követve
-#### Információ szivárgás (Information disclosure)
+#### Information disclosure (Információ szivárgás)
 * Egy felhasználó hozzájut egy másik felhasználó személyes adataihoz hibás API implementáció esetén, például egy fájl lekérésekor a kelleténél több adatot visszaküld a szerver
-#### Szolgáltatás-megtagadás (Denial of service)
+#### Denial of service (Szolgáltatás-megtagadás)
 * A támadó rövid időn belül sok felhasználóval próbál belépni kliensoldalon
 * A támadó sok szerver kéréssel túlterheli a rendszert.
-#### Jogosultsági szint emelése (Elevation of privilege)
+#### Elevation of privilege (Jogosultsági szint emelése)
 * A támadó megváltoztatja a saját, vagy más szerepét az adatbázisban, például SQL injection-nel
 
 ## Biztonsági követelmények
