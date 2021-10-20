@@ -1,6 +1,6 @@
 ## Csapatnév: cool
 
-## Tagok
+Tagok:
 * Gyulai Levente
 * Hegedüs Amadé
 * Szabó Miklós
