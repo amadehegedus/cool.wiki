@@ -1,4 +1,5 @@
-# cool
+## Csapatnév: cool
+
 ## Tagok
 * Gyulai Levente
 * Hegedüs Amadé
