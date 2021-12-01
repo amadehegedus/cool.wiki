@@ -1,4 +1,4 @@
-Az alkalmazás szerveroldala **ASP.NET Core 3.1**-en alapul, amely egy REST API interfészt biztosít, ezen keresztül tud a klienssel kommunikálni. Az alkalmazás az adatokat egy MSSQL adatbázisban tárolja, az objektum-reláció leképezéshez Enity Framework Core-t használunk.
+Az alkalmazás szerveroldala **ASP.NET Core 3.1**-en alapul, amely egy REST API interfészt biztosít, ezen keresztül tud a klienssel kommunikálni. Az alkalmazás az adatokat egy MSSQL adatbázisban tárolja, az objektum-reláció leképezéshez Entity Framework Core-t használunk.
 
 ## Végpontok
 Az egyes funkcionális követelmények kielégítésére a szerver a következő végpontokat valósítja meg:
@@ -15,3 +15,9 @@ Az egyes funkcionális követelmények kielégítésére a szerver a következő
 *  `DELETE api/Caff/DeleteTag` Egy címke törlése a CAFF fájlról
 *  `POST api/Caff/AddComment` Egy hozzászólás fűzése egy CAFF fájlhoz
 *  `DELETE api/Caff/DeleteComment` Egy hozzászólás törlése a CAFF fájlról
+
+## Biztonsági mechanizmusok
+* **Autentikáció:** Regisztrációkor a kliens hashelt jelszót küld a szerver felé, amit az a felhasználó adataival együtt eltárol. Sikeres bejelentkezés esetén egy jwt tokent kap vissza a felhasználó, amit ezután minden kérésben elküld a szervernek. A tokenek csak egy határozott ideig érvényesek, így védekezünk az ellen, ha esetleg támadók megszereznék azt. 
+*  **Autorizáció:** Adminisztrátor és Bejelentkezett Felhasználó szerepeket definiáltunk. A szerverhez érkezett kérések tokenjéből kinyerhető a felhasználó szerepe, így az alkalmazás könnyen ellenőrizni tudja, hogy a felhasználó jogosult-e az adott funkció használatához.
+* **Adatbáziskezelés:** Az adatbázist SQL utasítások helyett az Entity Framework Core segítségével érjük el, így elkerüljük az SQL injection támadásokat.
+* **Naplózás:** Az alkalmazást érő esetleges támadások beazonosítása és a teljesítmény monitorozása céljából naplózzuk az alaklmazás különböző eseményeit.
