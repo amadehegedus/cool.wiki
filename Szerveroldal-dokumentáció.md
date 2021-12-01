@@ -1,4 +1,11 @@
+## Környezet és felépítés
+
 Az alkalmazás szerveroldala **ASP.NET Core 3.1**-en alapul, amely egy REST API interfészt biztosít, ezen keresztül tud a klienssel kommunikálni. Az alkalmazás az adatokat egy MSSQL adatbázisban tárolja, az objektum-reláció leképezéshez Entity Framework Core-t használunk.
+A szerveroldal a következő rétegekből épül fel:
+* A [Cool.API](//github.com/amadehegedus/cool/tree/main/src/Cool.API) interfészt biztosít, kezeli a HTTP kéréseket
+* A [Cool.BLL](//github.com/amadehegedus/cool/tree/main/src/Cool.BLL) réteg az üzleti logikát valósítja meg
+* A [Cool.DAL](//github.com/amadehegedus/cool/tree/main/src/Cool.DAL) felel az adatbázis eléréséért, itt találhatóak az adatbázisba kerülő entitások
+* A [Cool.Common](//github.com/amadehegedus/cool/tree/main/src/Cool.Common)-ban találhatóak a definiált kivételek, szerepkörök és DTO-k
 
 ## Végpontok
 Az egyes funkcionális követelmények kielégítésére a szerver a következő végpontokat valósítja meg:
@@ -21,3 +28,6 @@ Az egyes funkcionális követelmények kielégítésére a szerver a következő
 *  **Autorizáció:** Adminisztrátor és Bejelentkezett Felhasználó szerepeket definiáltunk. A szerverhez érkezett kérések tokenjéből kinyerhető a felhasználó szerepe, így az alkalmazás könnyen ellenőrizni tudja, hogy a felhasználó jogosult-e az adott funkció használatához.
 * **Adatbáziskezelés:** Az adatbázist SQL utasítások helyett az Entity Framework Core segítségével érjük el, így elkerüljük az SQL injection támadásokat.
 * **Naplózás:** Az alkalmazást érő esetleges támadások beazonosítása és a teljesítmény monitorozása céljából naplózzuk az alaklmazás különböző eseményeit.
+
+## Tesztelés
+A megvalósított unit testek a [Cool.Test](//github.com/amadehegedus/cool/tree/main/src/Cool.Test) projektben találhatóak.
