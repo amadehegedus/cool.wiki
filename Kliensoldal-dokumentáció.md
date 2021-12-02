@@ -34,6 +34,7 @@ Mivel a backend és frontend fejlesztése párhuzamosan történt, ezért fontos
 # Statikus analízis
 ## Sonar Qube
 Az alábbi képen látható, hogy sikerült a kliensoldali forráskódot megfelelő formájúra hozni, amiben a SonarQube sem talál semmiféle hibát. A Swagger által generált fájlt azonban a kliensoldali statikus analízisből kizártuk, hiszen arra semmiféle ráhatásunk nincs. Ha a benne megtalált problémákat, code smell-eket nincs értelme javítani, hiszen a következő generáláskor a változtatásaink úgyis elvesznek. A Security Hotspots csoportban a SonarQube jelezte, hogy a JavaScript-ben lévő pszeudorandom generátor nem valódi véletlenszám generátor, azonban nálunk ez nem jelentett biztonsági szempontból problémát, hiszen az csupán salt-ot generál a jelszavakhoz.
+
 ![sonar_frontend_image](https://github.com/amadehegedus/cool/blob/main/doc/img/sonar_final.png)
 ### Aktivitás (Issues)
 ![activity1](https://github.com/amadehegedus/cool/blob/main/doc/img/frontend_sonar_activity_issues.png)
@@ -41,6 +42,7 @@ Az alábbi képen látható, hogy sikerült a kliensoldali forráskódot megfele
 ![activity2](https://github.com/amadehegedus/cool/blob/main/doc/img/frontend_sonar_activity_duplications.png)
 ## npm audit és snyk
 A kliensoldali dependenciák vizsgálata során az npm audit és a snyk tool-ok sem találtak ismert sebezhetőségeket.
+
 ![npm_snyk_frontend_image](https://github.com/amadehegedus/cool/blob/main/doc/img/npm_audit_and_snyk.png)
 
 # Unit tesztek
