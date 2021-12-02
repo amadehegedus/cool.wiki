@@ -1,4 +1,4 @@
-# Statikus analízis SonarQube-al
+# SonarQube
 ## Javítások előtti állapot:
 ![Javítások előtti kép](https://github.com/amadehegedus/cool/blob/main/doc/img/sonarqube_before.png)
 
