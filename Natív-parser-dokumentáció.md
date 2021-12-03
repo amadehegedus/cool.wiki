@@ -1,7 +1,7 @@
 # Natív parser CAFF fájlokhoz
-Az alkalmazás CAFF fájlokat olvas be, és legenerálja az egyes animációs képkockákat bitmapként, melyeket betesz ugyanabba a mappába, ahol a CAFF volt.
+Az alkalmazás CAFF fájlokat olvas be és legenerálja az egyes animációs képkockákat bitmapként, melyeket betesz ugyanabba a mappába ahol a CAFF volt.
 
-## Alkalmazás összerakása
+## Build folyamat
 A natív parser mappájában hozzunk létre egy új mappát, pl. ```mkdir build```
 
 Az új mappába belépés után (```cd build```), hozzuk létre a környezetet ```cmake ..```-el, ahol a paraméter a source fájlok helyére mutat, ami ebben az esetben a szülő mappa, azaz ..
