@@ -45,5 +45,6 @@ A kliensoldali dependenciák vizsgálata során az npm audit és a snyk tool-ok 
 
 ![npm_snyk_frontend_image](https://github.com/amadehegedus/cool/blob/main/doc/img/npm_audit_and_snyk.png)
 
-# Unit tesztek
+# Tesztelés
+## Unit tesztek
 <<TODO: gyulai.kolbasz>>
