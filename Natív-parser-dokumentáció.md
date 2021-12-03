@@ -126,4 +126,5 @@ for (const auto& pixel : pixels)
 ```
 ## Tesztelés
 <<TODO: Valgrind>>
+
 <<TODO: Fuzzy>>
