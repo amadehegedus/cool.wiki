@@ -131,7 +131,7 @@ A Valgrind segítségével megvizsgáltuk, hogy a parser tartalmaz-e memóriaszi
 ![valgrind](https://github.com/amadehegedus/cool/blob/main/doc/img/valgrind.png)
 
 ### AFL
-Az AFL-t használtuk azért, hogy megifgyelhessük az alkalmazásunk viselkedését különféle bemenetekre. Mivel az AFL alapbeállítás szerint maximum 1 Mb méretű bemeneteket engedélyez, ezért módosítanunk kellett a forráskódját. Megtaláltuk [GitHub](https://github.com/google/AFL)-on a forráskódját, módosítottuk a config.h fájlt, majd lefordítottuk azt.
+Az AFL-t használtuk azért, hogy megifgyelhessük az alkalmazásunk viselkedését különféle bemenetekre. Mivel az AFL alapbeállítás szerint maximum 1 Mb méretű bemeneteket engedélyez, ezért módosítanunk kellett a forráskódját. Megtaláltuk [GitHub repository-ját](https://github.com/google/AFL), módosítottuk a config.h fájlt, majd lefordítottuk.
 
 ![afl_header](https://github.com/amadehegedus/cool/blob/main/doc/img/afl_header.png)
 
