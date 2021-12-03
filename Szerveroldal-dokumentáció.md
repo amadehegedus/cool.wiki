@@ -1,4 +1,4 @@
-## Környezet és felépítés
+# Környezet és felépítés
 
 Az alkalmazás szerveroldala **ASP.NET Core 3.1**-en alapul, amely egy REST API interfészt biztosít, ezen keresztül tud a klienssel kommunikálni. Az alkalmazás az adatokat egy MSSQL adatbázisban tárolja, az objektum-reláció leképezéshez Entity Framework Core-t használunk.
 A szerveroldal a következő rétegekből épül fel:
@@ -7,7 +7,7 @@ A szerveroldal a következő rétegekből épül fel:
 * A [Cool.DAL](//github.com/amadehegedus/cool/tree/main/src/Cool.DAL) felel az adatbázis eléréséért, itt találhatóak az adatbázisba kerülő entitások
 * A [Cool.Common](//github.com/amadehegedus/cool/tree/main/src/Cool.Common)-ban találhatóak a definiált kivételek, szerepkörök és DTO-k
 
-## Végpontok
+# Végpontok
 Az egyes funkcionális követelmények kielégítésére a szerver a következő végpontokat valósítja meg:
 *  `POST api/Account/Register` Egy felhasználó regisztrálása
 *  `GET api/Account/GetSaltForUser` Egy felhasználóhoz tartó salt lekérése
@@ -23,11 +23,21 @@ Az egyes funkcionális követelmények kielégítésére a szerver a következő
 *  `POST api/Caff/AddComment` Egy hozzászólás fűzése egy CAFF fájlhoz
 *  `DELETE api/Caff/DeleteComment` Egy hozzászólás törlése a CAFF fájlról
 
-## Biztonsági mechanizmusok
+# Biztonsági mechanizmusok
 * **Autentikáció:** Regisztrációkor a kliens hashelt jelszót küld a szerver felé, amit az a felhasználó adataival együtt eltárol. Sikeres bejelentkezés esetén egy jwt tokent kap vissza a felhasználó, amit ezután minden kérésben elküld a szervernek. A tokenek csak egy határozott ideig érvényesek, így védekezünk az ellen, ha esetleg támadók megszereznék azt. 
 *  **Autorizáció:** Adminisztrátor és Bejelentkezett Felhasználó szerepeket definiáltunk. A szerverhez érkezett kérések tokenjéből kinyerhető a felhasználó szerepe, így az alkalmazás könnyen ellenőrizni tudja, hogy a felhasználó jogosult-e az adott funkció használatához.
 * **Adatbáziskezelés:** Az adatbázist SQL utasítások helyett az Entity Framework Core segítségével érjük el, így elkerüljük az SQL injection támadásokat.
 * **Naplózás:** Az alkalmazást érő esetleges támadások beazonosítása és a teljesítmény monitorozása céljából naplózzuk az alaklmazás különböző eseményeit.
 
-## Tesztelés
+# Statikus analízis
+## SonarQube
+### Javítások előtti állapot
+![Javítások előtti kép](https://github.com/amadehegedus/cool/blob/main/doc/img/sonarqube_before.png)
+
+Ahogy a képen látszik, sok minden rendben volt a forráskóddal. A Sonar észrevett 13 db code smell-t, melyek többsége valós volt, például kikommentezett kód, illetve voltak nem használt változók, ugyanakkor maradt 5 db code smell, amiknek nem volt értelme (false positive). Például az exception osztályaink valósítsanak meg egy interfészt, vagy egy interfészből származó metódus aszinkron, de nem kellett benne await-et használnunk, ezért warningot jelzett.
+
+### Javítások utáni állapot
+![Javítások utáni kép](https://github.com/amadehegedus/cool/blob/main/doc/img/SonarQube_After.png)
+
+# Tesztelés
 A megvalósított unit testek a [Cool.Test](//github.com/amadehegedus/cool/tree/main/src/Cool.Test) projektben találhatóak.
