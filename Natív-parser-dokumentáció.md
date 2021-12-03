@@ -125,6 +125,16 @@ for (const auto& pixel : pixels)
 }
 ```
 ## Tesztelés
-<<TODO: Valgrind>>
+### Valgrind
+A Valgrind segítségével megvizsgáltuk, hogy a parser tartalmaz-e memóriaszivárgást. Szerencsére a tool nem talált problémát, a kimenete a következő képen látható.
 
-<<TODO: Fuzzy>>
+![valgrind](https://github.com/amadehegedus/cool/blob/main/doc/img/valgrind.png)
+
+### AFL
+Az AFL-t használtuk azért, hogy megifgyelhessük az alkalmazásunk viselkedését különféle bemenetekre. Mivel az AFL alapbeállítás szerint maximum 1 Mb méretű bemeneteket engedélyez, ezért módosítanunk kellett a forráskódját. Megtaláltuk [GitHub](https://github.com/google/AFL)-on a forráskódját, módosítottuk a config.h fájlt, majd lefordítottuk azt.
+
+![afl_header](https://github.com/amadehegedus/cool/blob/main/doc/img/afl_header.png)
+
+Az általunk módosított AFL-t több mint 50 percen át futtattuk, ezidő alatt az alkalmazás egyszer sem omlott össze, viszont 12 timeout-ot produkált. Utóbbi véleményünk szerint betudható annak, hogy az AFL túl nagy bemenetet generált és nem várta ki azt, hogy a parser befejezze a futását, ezért ezt nem tekintettük hibának.
+
+![afl](https://github.com/amadehegedus/cool/blob/main/doc/img/afl.png)
