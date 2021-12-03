@@ -39,7 +39,7 @@ Ahogy a képen látszik, sok minden rendben volt a forráskóddal. A Sonar észr
 ### Javítások utáni állapot
 ![Javítások utáni kép](https://github.com/amadehegedus/cool/blob/main/doc/img/SonarQube_After.png)
 
-# Tesztek
+# Tesztelés
 ## Unit tesztek
 A megvalósított unit testek a [Cool.Test](//github.com/amadehegedus/cool/tree/main/src/Cool.Test) projektben találhatóak.
 ## Integrációs tesztek
