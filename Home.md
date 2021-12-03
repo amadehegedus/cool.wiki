@@ -1,4 +1,4 @@
-# Csapat: cool
+# cool
 
 ## Tagok
 * Gyulai Levente
