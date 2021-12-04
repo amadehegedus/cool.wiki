@@ -47,6 +47,6 @@ A kliensoldali dependenciák vizsgálata során az npm audit és a snyk tool-ok 
 
 # Tesztelés
 ## Unit tesztek
-A kliensoldal tesztelését a tervezési fáziban megfogalmazottakkal ellentétben, Karma és Jasmine helyett a Jest tesztelési eszközre változtattuk a technológiát. Több szempontból könnyebbnek ítéltük meg a tesztelést a Jest-el, hiszen jelentősen gyorsabb, illetve kevesebb konfigurációt igényel a Karmával és Jasmine-el ellentétben.
+A kliensoldal tesztelését a tervezési fáziban megfogalmazottakkal ellentétben, Karma és Jasmine helyett a Jest tesztelési eszközre változtattuk a technológiát. Több szempontból könnyebbnek ítéltük meg a tesztelést a Jest-el, hiszen jelentősen gyorsabb, illetve kevesebb konfigurációt igényel a Karmával és Jasmine-el ellentétben, továbbá az alkalmazásnak kevesebb külső függőséget kell használnia.
 
  
