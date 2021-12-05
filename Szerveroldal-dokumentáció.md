@@ -42,8 +42,7 @@ Ahogy a képen látszik, sok minden rendben volt a forráskóddal. A Sonar észr
 # Tesztelés
 ## Unit tesztek
 A megvalósított unit tesztek a [Cool.Test](//github.com/amadehegedus/cool/tree/main/src/Cool.Test) projektben találhatóak. Eredményük a következő ábrán látható.
-
-<<TODO: unit tesztekről kép>>
+![Javítások utáni kép](https://github.com/amadehegedus/cool/blob/main/doc/img/unittests_result.PNG)
 
 ## Integrációs tesztek
 Az integrációs teszteket [Postman](https://www.postman.com/)-ben készítettük el. Az ezekhez tartozó importálható fájl a [BackendIntegrationTests](//github.com/amadehegedus/cool/tree/main/src/BackendIntegrationTests) mappában található, az eredménye pedig az alábbi képen látható.
