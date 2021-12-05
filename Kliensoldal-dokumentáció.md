@@ -50,3 +50,5 @@ A kliensoldali dependenciák vizsgálata során az npm audit és a snyk tool-ok 
 A kliensoldal tesztelését a tervezési fáziban megfogalmazottakkal ellentétben, Karma és Jasmine helyett a Jest tesztelési eszközre változtattuk a technológiát. Több szempontból könnyebbnek ítéltük meg a tesztelést a Jest-el, hiszen jelentősen gyorsabb, illetve kevesebb konfigurációt igényel a Karmával és Jasmine-el ellentétben, továbbá az alkalmazásnak kevesebb külső függőséget kell használnia.
 
 ![jest_output](https://github.com/amadehegedus/cool/blob/main/doc/img/jest_output.png)
+
+Unit tesztek component, service és util osztályokra lettek írva, ahol a főbb kihívást a TestBed felkonfigurálása jelentette, hiszen minden Dipendency Incject-elt service-t vagy nested component-et mockolni kellett a teszteseket megírása előtt.
