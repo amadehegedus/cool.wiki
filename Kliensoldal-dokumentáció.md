@@ -51,4 +51,4 @@ A kliensoldal tesztelését a tervezési fáziban megfogalmazottakkal ellentétb
 
 ![jest_output](https://github.com/amadehegedus/cool/blob/main/doc/img/jest_output.png)
 
-Unit tesztek component, service és util osztályokra lettek írva, ahol a főbb kihívást a TestBed felkonfigurálása jelentette, hiszen minden Dipendency Incject-elt service-t vagy nested component-et mockolni kellett a teszteseket megírása előtt. Összesen 6 fájl lett letesztelve teljesen.
+Unit tesztek component, service és util osztályokra lettek írva, ahol a főbb kihívást a TestBed felkonfigurálása jelentette, hiszen minden Dipendency Incject-elt service-t vagy nested component-et mockolni kellett a teszteseket megírása előtt. Összesen 6 fájl lett letesztelve teljesen: 2 service, 2 util és 2 component.
